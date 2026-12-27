@@ -1,5 +1,6 @@
 """Tests for the skills. Nothing is really opened: os.startfile is replaced by a fake."""
 
+import io
 import os
 from datetime import datetime
 
@@ -151,6 +152,15 @@ def test_tell_weather_says_so_when_there_is_no_internet(monkeypatch):
         raise OSError("no internet")
 
     monkeypatch.setattr(skills, "fetch_weather", fail)
+    assert tell_weather({}, "hava nasıl") == "Hava durumunu alamadım."
+
+
+def test_tell_weather_says_so_when_the_answer_is_not_json(monkeypatch):
+    # A Wi-Fi login page answers every address with its own HTML.
+    def fake_urlopen(url, timeout):
+        return io.BytesIO(b"<html>Please log in</html>")
+
+    monkeypatch.setattr(skills.urllib.request, "urlopen", fake_urlopen)
     assert tell_weather({}, "hava nasıl") == "Hava durumunu alamadım."
 
 

@@ -1,5 +1,6 @@
 """Skills: the things the assistant can do. Each one returns the answer as text."""
 
+import http.client
 import json
 import os
 import time
@@ -200,8 +201,9 @@ def tell_weather(intent, text):
     """Say what the weather is like now."""
     try:
         current = fetch_weather()
-    except OSError:
-        # No internet or the server did not answer. urllib errors are a kind of OSError.
+    except (OSError, http.client.HTTPException, ValueError):
+        # OSError: no internet or no answer. HTTPException: the answer was cut off.
+        # ValueError: the answer is not JSON, for example the login page of a hotel Wi-Fi.
         return "Hava durumunu alamadım."
     return format_weather(current)
 
