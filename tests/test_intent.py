@@ -26,6 +26,19 @@ def test_command_is_recognized(text, expected):
     assert confidence >= THRESHOLD
 
 
+@pytest.mark.parametrize("text", ["YouTube'u kapat.", "Excel'i kapatır mısın?", "Işığı kapat."])
+def test_closing_something_does_not_open_it_or_quit(text):
+    name, confidence = predict(text, model)
+    assert name == "close_other"
+
+
+@pytest.mark.parametrize("text", ["Kapat kendini.", "Kendini kapatır mısın?"])
+def test_closing_the_assistant_still_quits(text):
+    name, confidence = predict(text, model)
+    assert name == "quit"
+    assert confidence >= THRESHOLD
+
+
 @pytest.mark.parametrize(
     "text",
     [

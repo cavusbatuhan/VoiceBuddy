@@ -29,6 +29,11 @@
       "artık kapanabilirsin"
     ]
   },
+  "close_other": {
+    "skill": "say",
+    "answer": "Bunu kapatmayı henüz bilmiyorum.",
+    "examples": []
+  },
   "open_browser": {
     "skill": "open",
     "target": "https://www.google.com",

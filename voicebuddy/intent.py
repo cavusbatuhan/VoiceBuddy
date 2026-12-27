@@ -11,6 +11,10 @@ INTENTS_FILE = "data/intents.json"
 # Below this confidence the sentence is treated as "not a command".
 # Measured: unseen commands scored 0.61 or more, unrelated sentences mostly 0.33 or less.
 THRESHOLD = 0.5
+# The ways to ask for closing something: "kapat", "kapatır mısın", "kapatabilir misin".
+CLOSE_WORDS = ["kapat", "kapatır", "kapatabilir", "kapatsana"]
+# With one of these words the sentence is about the assistant itself.
+SELF_WORDS = ["kendini", "asistanı"]
 
 
 def load_intents():
@@ -43,8 +47,31 @@ def train():
     return model
 
 
+def split_words(text):
+    """Return the words of the sentence in lower case, without punctuation."""
+    # Python lowers "İ" to an "i" with an extra dot sign, so replace it by hand first.
+    words = []
+    for word in text.replace("İ", "i").lower().split():
+        words.append(word.strip(".,?!"))
+    return words
+
+
+def has_any(words, wanted):
+    """Return True if at least one of the wanted words is in the list of words."""
+    for word in wanted:
+        if word in words:
+            return True
+    return False
+
+
 def predict(text, model):
     """Return the most likely intent name and its confidence (0 to 1)."""
+    words = split_words(text)
+    # "youtube'u aç" and "youtube'u kapat" share most letters, so the model mixes them up.
+    # A rule decides instead. "kapat" alone stays with the model: it means the assistant.
+    if len(words) > 1 and has_any(words, CLOSE_WORDS) and not has_any(words, SELF_WORDS):
+        return "close_other", 1.0
+
     # predict_proba gives one probability per intent, in the order of classes_.
     probabilities = model.predict_proba([text])[0]
     best = probabilities.argmax()
