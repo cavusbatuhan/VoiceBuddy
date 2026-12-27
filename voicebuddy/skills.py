@@ -26,6 +26,9 @@ NUMBER_WORDS = {
 # How many seconds one of each time unit is.
 UNIT_SECONDS = {"saniye": 1, "dakika": 60, "saat": 3600}
 
+# The question asked when a timer sentence has no duration. main.py listens for its answer.
+DURATION_QUESTION = "Ne kadar süre için kurayım?"
+
 # The moments (as time.time() values) when the running timers end.
 timers = []
 
@@ -157,7 +160,7 @@ def set_timer(intent, text):
     """Start a timer for the duration said in the sentence."""
     seconds = parse_duration(text)
     if seconds is None:
-        return "Ne kadar süre için kurayım?"
+        return DURATION_QUESTION
     # No thread: only write down when the timer ends. The main loop checks the list.
     timers.append(time.time() + seconds)
     return f"{format_duration(seconds)} sonra haber veririm."

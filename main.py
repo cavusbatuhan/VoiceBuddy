@@ -6,10 +6,18 @@ from voicebuddy.audio import record_until_silence
 from voicebuddy.chat import ask_llm
 from voicebuddy.config import load_config
 from voicebuddy.intent import THRESHOLD, load_intents, predict, train
-from voicebuddy.skills import SKILLS
+from voicebuddy.skills import DURATION_QUESTION, SKILLS, parse_duration
 from voicebuddy.stt import MODEL_SIZE, load_model, transcribe
 from voicebuddy.trigger import load_wake_model, wait_for_hotkey, wait_for_wake_word
 from voicebuddy.tts import speak
+
+
+def understand(text, intent_model, duration_asked):
+    """Return the intent name of the sentence and the confidence (0 to 1)."""
+    # After "Ne kadar süre için kurayım?" a bare "beş dakika" is the answer to it.
+    if duration_asked and parse_duration(text) is not None:
+        return "timer", 1.0
+    return predict(text, intent_model)
 
 
 def main():
@@ -24,6 +32,8 @@ def main():
     if use_wake_word:
         wake_model = load_wake_model()
 
+    # True when the last answer was the question about the duration.
+    duration_asked = False
     while True:
         if use_wake_word:
             reason = wait_for_wake_word(wake_model, trigger["wake_word"])
@@ -45,7 +55,7 @@ def main():
             # Nothing was heard, so there is nothing to answer.
             continue
 
-        name, confidence = predict(text, intent_model)
+        name, confidence = understand(text, intent_model, duration_asked)
         intent = intents[name]
         print(f"Intent: {name} ({confidence:.2f})")
 
@@ -63,6 +73,7 @@ def main():
 
         print(f"VoiceBuddy: {answer}")
         speak(answer)
+        duration_asked = answer == DURATION_QUESTION
 
         if name == "quit" and confidence >= THRESHOLD:
             break
