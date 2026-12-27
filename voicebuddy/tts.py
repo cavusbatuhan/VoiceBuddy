@@ -19,10 +19,10 @@ def speak(text):
         # Measured: without internet stream_sync() waits forever,
         # but save_sync() raises an error that can be caught here.
         communicate.save_sync(SPEECH_FILE)
-    except (OSError, edge_tts.exceptions.NoAudioReceived):
-        # OSError: no internet. NoAudioReceived: the text has nothing to say, like "...".
-        # The answer is already printed, so the assistant goes on without a voice.
-        print("(Could not speak: no internet or nothing to say.)")
+    except Exception as error:
+        # The service can fail in many ways: no internet, a dropped connection, nothing to say.
+        # The answer is already printed, so in every case the assistant goes on without a voice.
+        print(f"(Could not speak: {error})")
         return
 
     # Decode the MP3 into raw samples, then play them.
