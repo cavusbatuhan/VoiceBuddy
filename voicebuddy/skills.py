@@ -113,6 +113,9 @@ def parse_duration(text):
             number = int(word)
         elif word in NUMBER_WORDS:
             number += NUMBER_WORDS[word]
+        elif word == "yüz":
+            # "yüz" alone is 100, "iki yüz" is 2 * 100.
+            number = max(number, 1) * 100
         elif seconds > 0:
             # A unit closes the number before it: "5 dakika" adds 5 * 60.
             total += number * seconds

@@ -76,6 +76,11 @@ def test_parse_duration_adds_number_words_and_units():
     assert parse_duration("1 saat 30 dakikaya kur") == 5400
 
 
+def test_parse_duration_understands_hundreds():
+    assert parse_duration("yüz yirmi saniye") == 120
+    assert parse_duration("iki yüz saniye say") == 200
+
+
 def test_parse_duration_handles_whisper_spelling():
     # Whisper starts with a capital letter and ends with a full stop.
     assert parse_duration("İki dakika.") == 120
