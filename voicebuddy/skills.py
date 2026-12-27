@@ -108,9 +108,13 @@ def parse_duration(text):
     for word in words:
         # Whisper adds punctuation: "kur." must become "kur".
         word = word.strip(".,?!")
+        # "1,5" and "1.5" both mean one and a half.
+        decimal = word.replace(",", ".")
         seconds = unit_seconds(word)
         if word.isdigit():
             number = int(word)
+        elif decimal.replace(".", "", 1).isdigit():
+            number = float(decimal)
         elif word in NUMBER_WORDS:
             number += NUMBER_WORDS[word]
         elif word == "yüz":

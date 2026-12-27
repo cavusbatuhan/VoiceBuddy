@@ -86,6 +86,11 @@ def test_parse_duration_understands_halves():
     assert parse_duration("bir buçuk dakikalık zamanlayıcı kur") == 90
 
 
+def test_parse_duration_understands_decimals():
+    assert parse_duration("1,5 dakika") == 90
+    assert parse_duration("2.5 saatlik zamanlayıcı kur") == 9000
+
+
 def test_parse_duration_handles_whisper_spelling():
     # Whisper starts with a capital letter and ends with a full stop.
     assert parse_duration("İki dakika.") == 120
