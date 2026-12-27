@@ -1,15 +1,20 @@
 """Measure the intent model on sentences it has never seen.
 
 Run from the project folder: python -m scripts.evaluate_intents
+For the blind set: python -m scripts.evaluate_intents data/intents_blind.json
 """
 
 import json
+import sys
 
 from sklearn.metrics import confusion_matrix
 
 from voicebuddy.intent import THRESHOLD, predict, train
 
+# Another file with test sentences can be given on the command line.
 TEST_FILE = "data/intents_test.json"
+if len(sys.argv) > 1:
+    TEST_FILE = sys.argv[1]
 # The label for "not a command". The model never learns it;
 # a prediction becomes "none" when its confidence is below the threshold.
 NONE = "none"

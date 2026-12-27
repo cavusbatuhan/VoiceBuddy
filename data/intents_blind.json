@@ -1,0 +1,154 @@
+{
+  "greet": [
+    "Merhaba, nasılsın?",
+    "Selam asistan, iyi misin?",
+    "Günaydın, bugün nasılsın?",
+    "Merhaba dostum, bugün nasıl gidiyor?",
+    "Hey, naber?",
+    "İyi akşamlar, nasılsın?"
+  ],
+  "quit": [
+    "Kapat kendini.",
+    "Görüşürüz, sen de kapan artık.",
+    "Hoşça kal, programı kapat.",
+    "Artık çıkabilirsin, kendini kapat lütfen.",
+    "Yeter, sen kapan.",
+    "Bay bay, sonra görüşürüz."
+  ],
+  "close_other": [
+    "Chrome'u kapat.",
+    "Müziği durdur ve kapat.",
+    "Işığı kapatır mısın?",
+    "Salon kapısını kapatır mısın?",
+    "Spotify'ı kapat lütfen.",
+    "Mutfağın ışığını söndür."
+  ],
+  "open_browser": [
+    "İnterneti aç.",
+    "Tarayıcıyı açar mısın?",
+    "Bir tarayıcı penceresi aç.",
+    "Chrome'u açar mısın?",
+    "İnternet tarayıcısını aç.",
+    "Siteleri gezmek için tarayıcıyı başlat."
+  ],
+  "open_youtube": [
+    "YouTube'u aç.",
+    "Bir video izlemek istiyorum.",
+    "YouTube'a girip biraz müzik izleyelim.",
+    "YouTube'u açar mısın?",
+    "Bana bir video aç.",
+    "Video sitesini aç, bir şeyler izleyeceğim."
+  ],
+  "open_paint": [
+    "Paint'i aç.",
+    "Resim çizmek istiyorum, Paint'i aç.",
+    "Bir çizim yapmak istiyorum.",
+    "Boyama programını başlatır mısın?",
+    "Paint programını çalıştır.",
+    "Biraz çizim yapacağım, açsana Paint'i."
+  ],
+  "open_notepad": [
+    "Not Defteri'ni aç.",
+    "Bir not almam lazım.",
+    "Notepad'i açar mısın?",
+    "Hızlıca bir not alayım.",
+    "Yeni bir not dosyası aç.",
+    "Kısa bir not yazmak istiyorum, Not Defteri'ni aç."
+  ],
+  "open_calculator": [
+    "Hesap makinesini aç.",
+    "Sayıları toplamam lazım, bir hesap makinesi açabilir misin?",
+    "Hesap makinesini açar mısın?",
+    "Hesap makinesi uygulamasını başlat.",
+    "Matematik işlemi yapacağım, hesap makinesini aç.",
+    "Hesap makinesi lazım, aç bakalım."
+  ],
+  "open_excel": [
+    "Excel'i aç.",
+    "Bir tablo oluşturmak istiyorum.",
+    "Excel'i açar mısın, bir tablo yapacağım.",
+    "Tablo hazırlamam gerekiyor, Excel'i başlat.",
+    "Bana yeni bir Excel dosyası aç.",
+    "Verileri tabloya dökmek istiyorum, Excel'i aç."
+  ],
+  "open_word": [
+    "Word'ü aç.",
+    "Bir belge yazmam lazım.",
+    "Word programını açar mısın?",
+    "Yeni bir Word belgesi aç.",
+    "Mektup yazacağım, Word'ü aç.",
+    "Bir dilekçe yazmak istiyorum, Word'ü başlat."
+  ],
+  "open_powerpoint": [
+    "PowerPoint'i aç.",
+    "Bir sunum hazırlamam gerekiyor.",
+    "PowerPoint'i açar mısın?",
+    "Yarın için slayt hazırlamam lazım, PowerPoint'i başlat.",
+    "Bana yeni bir sunum dosyası aç.",
+    "Sunum slaytları yapacağım, PowerPoint'i aç."
+  ],
+  "time": [
+    "Saat kaç?",
+    "Şu an saat kaç oldu?",
+    "Acaba saat kaçta?",
+    "Bana saati söyler misin?",
+    "Hangi saatteyiz şu an?",
+    "Saat kaç olmuş, bilmek istiyorum."
+  ],
+  "date": [
+    "Bugün günlerden ne?",
+    "Bugünün tarihi nedir?",
+    "Bugün hangi gün?",
+    "Bugün ayın kaçı?",
+    "Tarihi söyler misin?",
+    "Bugün hangi güne denk geliyor?"
+  ],
+  "timer": [
+    "On dakikalık bir zamanlayıcı kur.",
+    "Beş dakika sonra haber ver.",
+    "Yirmi dakika için sayaç başlat.",
+    "Üç dakikalık zamanlayıcı başlat.",
+    "Bir saat sonra haber ver.",
+    "Pişirme için on beş dakika ayarla."
+  ],
+  "weather": [
+    "Bugün hava nasıl?",
+    "Dışarıda hava durumu nasıl?",
+    "Şu an hava soğuk mu?",
+    "Yağmur yağıyor mu şu an?",
+    "Hava durumunu söyler misin?",
+    "Havalar nasıl bugün, dışarı çıkmalı mıyım?"
+  ],
+  "none": [
+    "Dün gece saat üçte uyandım, neden böyle oluyor ki?",
+    "Yazın havası hakkında bir kitap önerir misin?",
+    "Ders notlarımı nasıl düzenlemeliyim, sence?",
+    "Matematik ödevinde hesap hatam yüzünden kötü not aldım.",
+    "Excel'de tablo yapmayı öğrenmek için hangi kitabı okumalıyım?",
+    "Dün izlediğim videoyu hiç beğenmedim, sence neden?",
+    "Bugün işte çok yorucu bir gündü, anlatmak istiyorum.",
+    "Dakika dakika hayatımı planlamak beni çok yoruyor.",
+    "Sigarayı kapatmak istiyorum ama bir türlü başaramıyorum.",
+    "İnternet bağlantım neden sürekli kopuyor?",
+    "Bu tarihi kitabı hangi yılda yazdılar?",
+    "Saatimin pili bitti galiba, ne yapmalıyım?",
+    "Not Defteri'ne yazmak mı, kağıda yazmak mı daha iyi?",
+    "Bu akşam için dakika cinsinden kısa bir tarif öner.",
+    "Hesap makinesi icat edilmeden önce insanlar nasıl hesap yapıyordu?",
+    "Sana bir fıkra anlatır mısın?",
+    "Bugün kendimi biraz yorgun hissediyorum.",
+    "Türkiye'nin başkenti neresi?",
+    "Bana biraz motivasyon ver.",
+    "Sen kimsin, adın ne?",
+    "Bu şarkıyı çok seviyorum, sen de dinledin mi?",
+    "Bir kitap öner, hiç okumadığım türden olsun.",
+    "Kahve mi çay mı, sence hangisi daha iyi?",
+    "Kendimi çok yalnız hissediyorum bu aralar.",
+    "Bu gece uyumak için ne yapmalıyım?",
+    "Gelecek hafta tatile gideceğim, nereye gitsem?",
+    "Yemek yapmayı öğrenmek istiyorum, nereden başlamalıyım?",
+    "Bilgisayarım çok yavaşladı, neden olabilir?",
+    "Bu projenin fikrini beğendin mi?",
+    "Bana bir espri yap."
+  ]
+}

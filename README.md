@@ -59,6 +59,8 @@ flowchart LR
 
 **Why a classic classifier instead of an LLM for commands?** It is offline, answers in milliseconds, costs nothing, and gives a probability. A sentence below the threshold never runs a command, so "tell me a story" cannot open Excel by accident.
 
+**Why two small rules on top of the model?** "YouTube'u aç" and "YouTube'u kapat" share most of their letters, so the model mixed them up and opened YouTube. The verb "kapat" and question words such as "nedir" are therefore checked by a rule.
+
 **Why character n-grams?** Turkish adds suffixes to words. "youtube'u", "youtubu" and "yutubu" share most of their letter pieces, so the model tolerates both suffixes and speech recognition mistakes.
 
 **Why no thread for the timer?** A timer only writes down when it ends. The loop that waits for the wake word checks that list every 0.1 s. Only one place uses the microphone and the speakers, so nothing can talk over a recording and no lock is needed.
@@ -76,7 +78,14 @@ Measured on a Ryzen 5 7530U laptop (no GPU).
 
 Same accuracy, `base` is about three times faster, so `base` is used. Repeat it with `python -m scripts.benchmark_stt`.
 
-**Intent model.** 14 intents, 117 training sentences, 80 test sentences that are not in the training data (some are deliberately not commands): **98% correct (78/80)**. It was 84% (67/80) with 95 training sentences. The new sentences were written after looking at the mistakes, so 98% is a little optimistic. Repeat it with `python -m scripts.evaluate_intents`.
+**Intent model.** 15 intents, 121 training sentences. **84% correct (101/120)** on a blind test set.
+
+| Test set | Correct | What it is |
+|---|---|---|
+| Blind (`data/intents_blind.json`) | 101/120 (84%) | Written by a different AI model that never saw the training data, and measured only after the model was finished |
+| Development (`data/intents_test.json`) | 78/80 (98%) | Its mistakes were used to improve the model, so this number is too optimistic |
+
+Most blind mistakes are missed commands (16 of 90). Only 2 of the 30 sentences that are not commands ran one. Repeat it with `python -m scripts.evaluate_intents data/intents_blind.json`.
 
 **Wake word.** The usual trick, allowing Vosk to answer only with the wake word, did not work with this model: it heard "pusula" in normal sentences too.
 
@@ -183,7 +192,7 @@ VoiceBuddy v1 (2023) was two separate programs. v2 is a rewrite from scratch.
 ## Known limits and next steps
 
 - The spoken answer needs internet. An offline voice (Piper) is the next step.
-- Some unusual phrasings score below the threshold ("Bir sunum yapmak istiyorum") and are then treated as chat.
+- About one command in six is phrased in a way the model misses ("Chrome'u açar mısın?") and are then treated as chat.
 - Whisper `base` mishears some words ("Yutubu"); the intent model tolerates most of it.
 - The interface is the terminal only.
 - A timer that ends during a recording is announced after that turn.

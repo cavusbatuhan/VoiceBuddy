@@ -59,6 +59,8 @@ flowchart LR
 
 **Komutlar için neden LLM değil de klasik sınıflandırıcı?** Çevrimdışı çalışır, milisaniyeler içinde cevap verir, ücretsizdir ve bir olasılık döndürür. Eşiğin altında kalan cümle hiçbir komutu çalıştırmaz; "bana bir hikâye anlat" yanlışlıkla Excel'i açamaz.
 
+**Modelin üstünde neden iki küçük kural var?** "YouTube'u aç" ile "YouTube'u kapat" harflerinin çoğunu paylaşır; model ikisini karıştırıp YouTube'u açıyordu. Bu yüzden "kapat" fiiline ve "nedir" gibi soru kelimelerine bir kural bakar.
+
 **Neden karakter n-gram?** Türkçe kelimelere ek getirir. "youtube'u", "youtubu" ve "yutubu" harf parçalarının çoğunu paylaşır; model hem ekleri hem de konuşma tanıma hatalarını tolere eder.
 
 **Zamanlayıcı için neden thread yok?** Zamanlayıcı yalnızca ne zaman biteceğini bir listeye yazar. Uyandırma kelimesini bekleyen döngü bu listeye 0,1 saniyede bir bakar. Mikrofonu ve hoparlörü tek bir yer kullandığı için hiçbir şey kaydın üstüne konuşamaz ve kilit (lock) gerekmez.
@@ -76,7 +78,14 @@ Ryzen 5 7530U işlemcili (ekran kartsız) dizüstünde ölçüldü.
 
 Doğruluk aynı, `base` yaklaşık üç kat hızlı; bu yüzden `base` kullanılıyor. Ölçümü `python -m scripts.benchmark_stt` ile tekrarlayabilirsin.
 
-**Niyet modeli.** 14 niyet, 117 eğitim cümlesi, eğitim verisinde olmayan 80 test cümlesi (bir kısmı bilerek komut değil): **%98 doğru (78/80)**. 95 eğitim cümlesiyle %84'tü (67/80). Yeni cümleler hatalara bakılarak yazıldığı için %98 biraz iyimser. Ölçümü `python -m scripts.evaluate_intents` ile tekrarlayabilirsin.
+**Niyet modeli.** 15 niyet, 121 eğitim cümlesi. Kör test setinde **%84 doğru (101/120)**.
+
+| Test seti | Doğru | Nedir |
+|---|---|---|
+| Kör (`data/intents_blind.json`) | 101/120 (%84) | Eğitim verisini hiç görmeyen başka bir yapay zekâ modeli yazdı, yalnızca model bittikten sonra ölçüldü |
+| Geliştirme (`data/intents_test.json`) | 78/80 (%98) | Hatalarına bakılarak model iyileştirildi, bu yüzden bu sayı fazla iyimser |
+
+Kör setteki hataların çoğu kaçırılan komut (90'da 16). Komut olmayan 30 cümlenin yalnızca 2'si komut çalıştırdı. Ölçümü `python -m scripts.evaluate_intents data/intents_blind.json` ile tekrarlayabilirsin.
 
 **Uyandırma kelimesi.** Bilinen yöntem, yani Vosk'un yalnızca uyandırma kelimesiyle cevap vermesine izin vermek, bu modelde işe yaramadı: normal cümlelerde de "pusula" duydu.
 
@@ -183,7 +192,7 @@ VoiceBuddy v1 (2023) birbirinden ayrı iki programdı. v2 sıfırdan yazıldı.
 ## Bilinen sınırlar ve sonraki adımlar
 
 - Sesli cevap internet ister. Sonraki adım çevrimdışı bir ses (Piper).
-- Alışılmadık bazı söyleyişler eşiğin altında kalıyor ("Bir sunum yapmak istiyorum") ve o zaman sohbet sayılıyor.
+- Yaklaşık altı komuttan biri modelin kaçırdığı bir biçimde söyleniyor ("Chrome'u açar mısın?") ve o zaman sohbet sayılıyor.
 - Whisper `base` bazı kelimeleri yanlış duyuyor ("Yutubu"); niyet modeli çoğunu tolere ediyor.
 - Arayüz yalnızca terminal.
 - Kayıt sırasında biten zamanlayıcı o tur bitince söylenir.
