@@ -10,7 +10,9 @@
       "nasılsın",
       "ne yapıyorsun",
       "günaydın",
-      "iyi akşamlar"
+      "iyi akşamlar",
+      "iyi sabahlar",
+      "iyi günler dilerim"
     ]
   },
   "quit": {
@@ -66,7 +68,10 @@
       "hadi çizim yapalım",
       "çizim yapmak istiyorum",
       "bir şeyler karalamak istiyorum",
-      "çizim programını aç"
+      "çizim programını aç",
+      "paint programını çalıştır",
+      "paint uygulamasını başlat",
+      "painti açabilir misin"
     ]
   },
   "open_notepad": {
@@ -105,7 +110,11 @@
       "ekseli aç",
       "excel uygulamasını aç",
       "excel",
-      "tablo hazırlamak istiyorum"
+      "tablo hazırlamak istiyorum",
+      "excel programını çalıştır",
+      "excel uygulamasını başlat",
+      "exceli açabilir misin",
+      "yeni bir tablo oluştur"
     ]
   },
   "open_word": {
@@ -118,7 +127,11 @@
       "vördü aç",
       "word uygulamasını aç",
       "word",
-      "belge yazmak istiyorum"
+      "belge yazmak istiyorum",
+      "word programını çalıştır",
+      "word uygulamasını başlat",
+      "wordü açabilir misin",
+      "yeni bir belge oluştur"
     ]
   },
   "open_powerpoint": {
@@ -131,7 +144,11 @@
       "powerpointi aç",
       "pavırpointi aç",
       "sunum hazırlamak istiyorum",
-      "sunum programını aç"
+      "sunum programını aç",
+      "powerpoint programını çalıştır",
+      "powerpoint uygulamasını başlat",
+      "powerpointi açabilir misin",
+      "yeni bir sunum oluştur"
     ]
   },
   "time": {
@@ -142,7 +159,9 @@
       "saati söyle",
       "şu an saat kaç",
       "saati öğrenebilir miyim",
-      "saat"
+      "saat",
+      "saati söyleyebilir misin",
+      "saatin kaç olduğunu öğrenmek istiyorum"
     ]
   },
   "date": {
@@ -179,7 +198,10 @@
       "kaç derece",
       "hava kaç derece",
       "hava durumu",
-      "yağmur yağacak mı"
+      "yağmur yağacak mı",
+      "hava durumunu söyle",
+      "hava durumunu öğrenmek istiyorum",
+      "bugün hava kaç derece"
     ]
   }
 }

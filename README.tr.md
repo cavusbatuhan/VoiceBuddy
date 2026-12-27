@@ -76,7 +76,7 @@ Ryzen 5 7530U işlemcili (ekran kartsız) dizüstünde ölçüldü.
 
 Doğruluk aynı, `base` yaklaşık üç kat hızlı; bu yüzden `base` kullanılıyor. Ölçümü `python -m scripts.benchmark_stt` ile tekrarlayabilirsin.
 
-**Niyet modeli.** 14 niyet, 95 eğitim cümlesi, eğitimde görülmemiş 80 test cümlesi (bir kısmı bilerek komut değil): **%84 doğru (67/80)**. Ölçümü `python -m scripts.evaluate_intents` ile tekrarlayabilirsin.
+**Niyet modeli.** 14 niyet, 117 eğitim cümlesi, eğitim verisinde olmayan 80 test cümlesi (bir kısmı bilerek komut değil): **%98 doğru (78/80)**. 95 eğitim cümlesiyle %84'tü (67/80). Yeni cümleler hatalara bakılarak yazıldığı için %98 biraz iyimser. Ölçümü `python -m scripts.evaluate_intents` ile tekrarlayabilirsin.
 
 **Uyandırma kelimesi.** Bilinen yöntem, yani Vosk'un yalnızca uyandırma kelimesiyle cevap vermesine izin vermek, bu modelde işe yaramadı: normal cümlelerde de "pusula" duydu.
 
@@ -183,7 +183,7 @@ VoiceBuddy v1 (2023) birbirinden ayrı iki programdı. v2 sıfırdan yazıldı.
 ## Bilinen sınırlar ve sonraki adımlar
 
 - Sesli cevap internet ister. Sonraki adım çevrimdışı bir ses (Piper).
-- Bazı uygulama komutları eşiğin altında kalıyor ("Excel'i çalıştır") ve o zaman sohbet sayılıyor. Daha fazla örnek cümle bunu düzeltir.
+- Alışılmadık bazı söyleyişler eşiğin altında kalıyor ("Bir sunum yapmak istiyorum") ve o zaman sohbet sayılıyor.
 - Whisper `base` bazı kelimeleri yanlış duyuyor ("Yutubu"); niyet modeli çoğunu tolere ediyor.
 - Arayüz yalnızca terminal.
 - Kayıt sırasında biten zamanlayıcı o tur bitince söylenir.

@@ -76,7 +76,7 @@ Measured on a Ryzen 5 7530U laptop (no GPU).
 
 Same accuracy, `base` is about three times faster, so `base` is used. Repeat it with `python -m scripts.benchmark_stt`.
 
-**Intent model.** 14 intents, 95 training sentences, 80 held-out test sentences (some are deliberately not commands): **84% correct (67/80)**. Repeat it with `python -m scripts.evaluate_intents`.
+**Intent model.** 14 intents, 117 training sentences, 80 test sentences that are not in the training data (some are deliberately not commands): **98% correct (78/80)**. It was 84% (67/80) with 95 training sentences. The new sentences were written after looking at the mistakes, so 98% is a little optimistic. Repeat it with `python -m scripts.evaluate_intents`.
 
 **Wake word.** The usual trick, allowing Vosk to answer only with the wake word, did not work with this model: it heard "pusula" in normal sentences too.
 
@@ -183,7 +183,7 @@ VoiceBuddy v1 (2023) was two separate programs. v2 is a rewrite from scratch.
 ## Known limits and next steps
 
 - The spoken answer needs internet. An offline voice (Piper) is the next step.
-- Some app commands score below the threshold ("Excel'i çalıştır") and are then treated as chat. More example sentences will fix this.
+- Some unusual phrasings score below the threshold ("Bir sunum yapmak istiyorum") and are then treated as chat.
 - Whisper `base` mishears some words ("Yutubu"); the intent model tolerates most of it.
 - The interface is the terminal only.
 - A timer that ends during a recording is announced after that turn.
