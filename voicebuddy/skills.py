@@ -162,7 +162,7 @@ def set_timer(intent, text):
     seconds = parse_duration(text)
     if seconds is None:
         return DURATION_QUESTION
-    # No thread: only write down when the timer ends. The main loop checks the list.
+    # No thread: only write down the moment the timer will end. The main loop checks the list.
     timers.append(time.time() + seconds)
     return f"{format_duration(seconds)} sonra haber veririm."
 

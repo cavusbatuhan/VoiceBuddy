@@ -9,7 +9,8 @@ from sklearn.pipeline import make_pipeline
 
 INTENTS_FILE = "data/intents.json"
 # Below this confidence the sentence is treated as "not a command".
-# Measured: unseen commands scored 0.61 or more, unrelated sentences mostly 0.33 or less.
+# Measured on data/intents_blind.json: 16 of 90 commands are missed at this value
+# and 2 of 30 other sentences run a command.
 THRESHOLD = 0.5
 # The ways to ask for closing something: "kapat", "kapatır mısın", "kapatabilir misin".
 CLOSE_WORDS = ["kapat", "kapatır", "kapatabilir", "kapatsana"]
