@@ -116,6 +116,9 @@ def parse_duration(text):
         elif word == "yüz":
             # "yüz" alone is 100, "iki yüz" is 2 * 100.
             number = max(number, 1) * 100
+        elif word == "yarım" or word == "buçuk":
+            # "yarım saat" is 0.5 hours, "bir buçuk saat" is 1 + 0.5 hours.
+            number += 0.5
         elif seconds > 0:
             # A unit closes the number before it: "5 dakika" adds 5 * 60.
             total += number * seconds
@@ -126,7 +129,8 @@ def parse_duration(text):
 
     if total == 0:
         return None
-    return total
+    # Halves make the total a decimal number such as 90.0; timers count whole seconds.
+    return int(total)
 
 
 def format_duration(seconds):
