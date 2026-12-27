@@ -45,6 +45,8 @@ def test_closing_the_assistant_still_quits(text):
         "Dün akşam maç izledim.",
         "Türkiye'nin başkenti neresi?",
         "Bana bir hikaye anlat.",
+        "Excel nedir?",
+        "Hesap makinesini kim icat etti?",
         "",
     ],
 )

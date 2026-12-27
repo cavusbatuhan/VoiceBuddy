@@ -15,6 +15,8 @@ THRESHOLD = 0.5
 CLOSE_WORDS = ["kapat", "kapatır", "kapatabilir", "kapatsana"]
 # With one of these words the sentence is about the assistant itself.
 SELF_WORDS = ["kendini", "asistanı"]
+# With one of these words the sentence asks something: "Excel nedir?" must not open Excel.
+QUESTION_WORDS = ["nedir", "ne", "kim", "nasıl", "neden", "niye", "hangi", "kaç", "nerede"]
 
 
 def load_intents():
@@ -75,7 +77,13 @@ def predict(text, model):
     # predict_proba gives one probability per intent, in the order of classes_.
     probabilities = model.predict_proba([text])[0]
     best = probabilities.argmax()
-    return model.classes_[best], probabilities[best]
+    name = model.classes_[best]
+    confidence = probabilities[best]
+
+    if name.startswith("open_") and has_any(words, QUESTION_WORDS):
+        # A question about an app is not a command to open it.
+        confidence = 0.0
+    return name, confidence
 
 
 if __name__ == "__main__":
