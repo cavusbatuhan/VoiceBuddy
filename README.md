@@ -63,20 +63,20 @@ flowchart LR
 
 **Why character n-grams?** Turkish adds suffixes to words. "youtube'u", "youtubu" and "yutubu" share most of their letter pieces, so the model tolerates both suffixes and speech recognition mistakes.
 
-**Why no thread for the timer?** A timer only writes down when it ends. The loop that waits for the wake word checks that list every 0.1 s. Only one place uses the microphone and the speakers, so nothing can talk over a recording and no lock is needed.
+**Why no thread for the timer?** A timer only writes down the moment it will end. The loop that waits for the wake word checks that list every 0.1 s. Only one place uses the microphone and the speakers, so nothing can talk over a recording and no lock is needed.
 
 ## Measured, not guessed
 
 Measured on a Ryzen 5 7530U laptop (no GPU).
 
-**Whisper model.** Five short Turkish commands in my own voice:
+**Whisper model.** The first five sentences of the benchmark script (short commands), in my own voice:
 
 | Model | Average time | Correct words |
 |---|---|---|
 | `base` | 1.20 s | 11/14 |
 | `small` | 3.85 s | 11/14 |
 
-Same accuracy, `base` is about three times faster, so `base` is used. Repeat it with `python -m scripts.benchmark_stt`.
+Same accuracy, `base` is about three times faster, so `base` is used. `python -m scripts.benchmark_stt` measures these five and four longer sentences, so its totals are different.
 
 **Intent model.** 15 intents, 121 training sentences. **84% correct (101/120)** on a blind test set.
 
@@ -186,7 +186,7 @@ VoiceBuddy v1 (2023) was two separate programs. v2 is a rewrite from scratch.
 | API keys written in the code | `.env`, not in git |
 | The best-scoring intent always ran | Confidence threshold |
 | The assistant heard its own voice | The microphone is closed while it speaks |
-| Fixed file paths | `config.toml` |
+| Fixed file paths, settings in the code | Paths inside the project folder, settings in `config.toml` |
 | No tests | `pytest` on every push |
 
 ## Known limits and next steps

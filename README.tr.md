@@ -69,14 +69,14 @@ flowchart LR
 
 Ryzen 5 7530U işlemcili (ekran kartsız) dizüstünde ölçüldü.
 
-**Whisper modeli.** Kendi sesimle beş kısa Türkçe komut:
+**Whisper modeli.** Ölçüm script'inin ilk beş cümlesi (kısa komutlar), kendi sesimle:
 
 | Model | Ortalama süre | Doğru kelime |
 |---|---|---|
 | `base` | 1,20 sn | 11/14 |
 | `small` | 3,85 sn | 11/14 |
 
-Doğruluk aynı, `base` yaklaşık üç kat hızlı; bu yüzden `base` kullanılıyor. Ölçümü `python -m scripts.benchmark_stt` ile tekrarlayabilirsin.
+Doğruluk aynı, `base` yaklaşık üç kat hızlı; bu yüzden `base` kullanılıyor. `python -m scripts.benchmark_stt` bu beş cümleyi ve dört uzun cümleyi birlikte ölçer, bu yüzden toplamları farklıdır.
 
 **Niyet modeli.** 15 niyet, 121 eğitim cümlesi. Kör test setinde **%84 doğru (101/120)**.
 
@@ -186,7 +186,7 @@ VoiceBuddy v1 (2023) birbirinden ayrı iki programdı. v2 sıfırdan yazıldı.
 | API anahtarları kodun içindeydi | `.env`, git'e girmez |
 | En yüksek puanlı niyet her zaman çalışıyordu | Güven eşiği |
 | Asistan kendi sesini duyuyordu | Konuşurken mikrofon kapalı |
-| Sabit dosya yolları | `config.toml` |
+| Sabit dosya yolları, kodun içinde ayarlar | Proje klasörü içindeki yollar, `config.toml`'da ayarlar |
 | Test yoktu | Her push'ta `pytest` |
 
 ## Bilinen sınırlar ve sonraki adımlar
