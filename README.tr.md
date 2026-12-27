@@ -87,6 +87,19 @@ Doğruluk aynı, `base` yaklaşık üç kat hızlı; bu yüzden `base` kullanıl
 
 Kör setteki hataların çoğu kaçırılan komut (90'da 16). Komut olmayan 30 cümlenin yalnızca 2'si komut çalıştırdı. Ölçümü `python -m scripts.evaluate_intents data/intents_blind.json` ile tekrarlayabilirsin.
 
+**Gecikme.** Sen susunca cevabın başlamasına kadar geçen süre, 12 denemenin ortalaması (kendi sesimle kaydedilmiş dört komut, üçer kez):
+
+| Aşama | Süre |
+|---|---|
+| Bir saniyelik sessizliği bekleme | 1,00 sn |
+| Yazıya çevirme | 0,94 sn |
+| Niyet tanıma | 0,01 sn'den az |
+| Komutu çalıştırma | 0,12 sn |
+| Seslendirme (çevrimiçi) | 1,67 sn |
+| **Toplam** | **3,7 sn** |
+
+Beşinci kayıt ("saat kaç") yanlış duyulduğu için ortalamada yok. En yavaş aşama çevrimiçi ses; bu yüzden sonraki adım çevrimdışı bir ses. Ölçümü `python -m scripts.benchmark_latency recording.wav` ile tekrarlayabilirsin.
+
 **Uyandırma kelimesi.** Bilinen yöntem, yani Vosk'un yalnızca uyandırma kelimesiyle cevap vermesine izin vermek, bu modelde işe yaramadı: normal cümlelerde de "pusula" duydu.
 
 | Yöntem | Yakalanan uyandırma | Yanlış uyanma |

@@ -87,6 +87,19 @@ Same accuracy, `base` is about three times faster, so `base` is used. `python -m
 
 Most blind mistakes are missed commands (16 of 90). Only 2 of the 30 sentences that are not commands ran one. Repeat it with `python -m scripts.evaluate_intents data/intents_blind.json`.
 
+**Latency.** From the moment you stop talking until the answer starts, average of 12 runs (four recorded commands in my own voice, three times each):
+
+| Stage | Time |
+|---|---|
+| Waiting for one second of silence | 1.00 s |
+| Speech to text | 0.94 s |
+| Intent | under 0.01 s |
+| Running the command | 0.12 s |
+| Text to speech (online) | 1.67 s |
+| **Total** | **3.7 s** |
+
+A fifth recording ("saat kaç") was misheard and is not in the average. The online voice is the slowest stage, so an offline voice is the next step. Repeat it with `python -m scripts.benchmark_latency recording.wav`.
+
 **Wake word.** The usual trick, allowing Vosk to answer only with the wake word, did not work with this model: it heard "pusula" in normal sentences too.
 
 | Method | Wake word caught | False wake-ups |
