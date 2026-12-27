@@ -26,7 +26,9 @@
       "sön",
       "görüşürüz",
       "hoşça kal",
-      "artık kapanabilirsin"
+      "artık kapanabilirsin",
+      "görüşmek üzere",
+      "tamam kapan"
     ]
   },
   "close_other": {
@@ -190,7 +192,9 @@
       "on dakika sonra beni uyar",
       "30 saniye say",
       "sayaç kur",
-      "bir saatlik zamanlayıcı kur"
+      "bir saatlik zamanlayıcı kur",
+      "bir saat sonra beni uyar",
+      "yarım saat sonra haber ver"
     ]
   },
   "weather": {

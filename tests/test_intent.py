@@ -14,6 +14,7 @@ model = train()
         ("Saat kaç acaba?", "time"),
         ("Bugünün tarihi nedir?", "date"),
         ("Üç dakikalık zamanlayıcı kur.", "timer"),
+        ("İki saat sonra beni uyar.", "timer"),
         ("Hava durumu nasıl?", "weather"),
         ("Hesap makinesini açar mısın?", "open_calculator"),
         ("Selam, naber?", "greet"),
